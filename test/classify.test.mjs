@@ -95,3 +95,10 @@ test('empty account is offered for closing', () => {
   assert.equal(c.verdict, 'empty');
   assert.ok(c.suggestClean);
 });
+
+test('devnet tokens say the market was not checked instead of "no market"', () => {
+  const c = classify(base, { meta: { name: 'X', symbol: 'X' }, origin: sent, marketChecked: false });
+  assert.ok(c.reasons.some((r) => r.includes('devnet')));
+  assert.ok(!c.reasons.some((r) => r.includes('CoinGecko has no market')));
+  assert.equal(c.verdict, 'junk');
+});

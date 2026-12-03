@@ -68,7 +68,7 @@ export function fmtCount(n) {
  * @param {object} h holding: { mint, uiAmount, decimals, amountRaw, state, lamports, program, withheld }
  * @param {object} ctx { mintInfo, meta, market, info, origin }
  */
-export function classify(h, { mintInfo = null, meta = null, market = null, info = null, origin = null, chips = [] } = {}) {
+export function classify(h, { mintInfo = null, meta = null, market = null, info = null, origin = null, chips = [], marketChecked = true } = {}) {
   const name = market?.name || meta?.name || '';
   const symbol = market?.symbol || meta?.symbol || '';
   const reasons = [];
@@ -115,7 +115,9 @@ export function classify(h, { mintInfo = null, meta = null, market = null, info 
   }
 
   // 3. Market facts from CoinGecko.
-  if (!market) {
+  if (!market && !marketChecked) {
+    reasons.push('No market check: CoinGecko covers mainnet tokens, and this is a devnet token.');
+  } else if (!market) {
     reasons.push('CoinGecko has no market for it: nobody is buying it on any Solana exchange it tracks.');
   } else if (liquidity != null && liquidity < 1000) {
     reasons.push(`CoinGecko shows only ${fmtUsd(liquidity)} in its trading pools, so any sale would get next to nothing.`);

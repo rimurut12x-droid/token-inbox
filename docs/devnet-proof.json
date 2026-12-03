@@ -1,0 +1,123 @@
+{
+  "cluster": "devnet",
+  "startedAt": "2026-12-03T06:11:02.410Z",
+  "spammer": "7zCPuZvBPZkzBokuc5zJk6At9XJTBGE8VTyugN6SETtK",
+  "wallet": "Eg9Hqdn1DvXzkHeVobfccGcaJ1X6xe6pwpKMp4Z8YHUj",
+  "steps": [
+    {
+      "name": "Spammer creates the lure token (Token-2022 with on-chain name)",
+      "signature": "4XBdG9mmzeea1pGYXWT2GCZazto8qSSdskkV9Vm5YQh9G18VPNT9GJTqS7dtt745P5uPDeUcmgZjcrPA1zsNRsnz",
+      "mint": "8bdYYmxkEmiihBdmBKm9GMw4dGKsZuSM1wBg1WMToMr1",
+      "tokenName": "Claim 500 USDC at sol-rewards.xyz"
+    },
+    {
+      "name": "Spammer drops 500 CLAIM on the test wallet and 5 others in one transaction",
+      "signature": "WYSnrL6EqC9rATDX1GFgdgvuCrgWbrxpDJrAT2zUV94DSgD2HcT2ytGFJbUZTbt8Uby92xyjGvZvrN4ZL2gEt19"
+    },
+    {
+      "name": "Spammer creates a nameless junk token (SPL Token)",
+      "signature": "2kbdPsCTW4j94xfN3fjYgtydzQBWKsux26KMh1Z6Q2UnmCXCdZnfVTVci5Vk3RBurU3HLHKZRn6Z7wxGy8qLfaoM",
+      "mint": "6n746Z8yFSekdRZDVfmzFr91RPfDp8FPxf6A4wWaxaBt"
+    },
+    {
+      "name": "Spammer sends 42 junk tokens to the test wallet",
+      "signature": "4H4oEdsWpjsFZ8KXYxtZb28R2NMGsWXXb8MaiLBH4MicGa7tPJq1YaPxA7PWNeka7k2MhAwJzJH9e36yjg3AaURD"
+    },
+    {
+      "name": "A token the test wallet will buy",
+      "signature": "oK5Q8VEwrqAh2KWrRcbgY8NdCVCQ793dF9NLTsx6Hdwv8UF1H2tX8yEikKYC9ZzyFyHTThVGVEyZdtvKQBFcJnR",
+      "mint": "4PeAMAvrhF4hJNcpns1wj5oF7Umjzjrt7jQhT4skPinm"
+    },
+    {
+      "name": "Test wallet buys 10 tokens (it signs and pays)",
+      "signature": "2GF71E9kgZXWUef8aTYFWNFkSLGdcvHPAKSMeuTKFDtF9Mfo9znLEy9J4Auw1uj2sNViz4qH7AVFy2G5occZFAuk"
+    },
+    {
+      "name": "Token Inbox scan of the test wallet",
+      "verdicts": [
+        {
+          "mint": "8bdYYmxkEmiihBdmBKm9GMw4dGKsZuSM1wBg1WMToMr1",
+          "name": "Claim 500 USDC at sol-rewards.xyz",
+          "verdict": "lure",
+          "title": "Scam lure. Do not visit the link.",
+          "asked": false,
+          "sender": "7zCPuZvBPZkzBokuc5zJk6At9XJTBGE8VTyugN6SETtK",
+          "sentToMany": 6,
+          "reasons": [
+            "You never signed for this. The creator printed it straight into your wallet.",
+            "That one transaction dropped it on 6 wallets at once. That is a mass mailing, not a personal gift.",
+            "Its name advertises a website (sol-rewards.xyz). Scam drops use the token name as an ad to send you to a page that empties your wallet. Do not open it.",
+            "No market check: CoinGecko covers mainnet tokens, and this is a devnet token."
+          ]
+        },
+        {
+          "mint": "6n746Z8yFSekdRZDVfmzFr91RPfDp8FPxf6A4wWaxaBt",
+          "name": null,
+          "verdict": "junk",
+          "title": "Worthless drop.",
+          "asked": false,
+          "sender": "7zCPuZvBPZkzBokuc5zJk6At9XJTBGE8VTyugN6SETtK",
+          "sentToMany": 1,
+          "reasons": [
+            "You never signed for this. The creator printed it straight into your wallet.",
+            "No market check: CoinGecko covers mainnet tokens, and this is a devnet token."
+          ]
+        },
+        {
+          "mint": "4PeAMAvrhF4hJNcpns1wj5oF7Umjzjrt7jQhT4skPinm",
+          "name": null,
+          "verdict": "dead",
+          "title": "Bought, now worth nothing.",
+          "asked": true,
+          "sender": null,
+          "sentToMany": 1,
+          "reasons": [
+            "You signed the transaction that brought it in (a swap, buy or claim).",
+            "No market check: CoinGecko covers mainnet tokens, and this is a devnet token."
+          ]
+        },
+        {
+          "mint": "2AcTQGKkUabRbBUF95NMjG9mErc3wv8zmL2EdGARLySe",
+          "name": null,
+          "verdict": "dead",
+          "title": "Bought, now worth nothing.",
+          "asked": true,
+          "sender": null,
+          "sentToMany": 1,
+          "reasons": [
+            "You signed the transaction that brought it in (a swap, buy or claim).",
+            "No market check: CoinGecko covers mainnet tokens, and this is a devnet token."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lure burned through the Solana Action endpoint, signed by the test wallet",
+      "signature": "4iejCxjG9ifJHvcGLuhGMuYKUTHYr3z6n2nzyY7QGhCpdWF28gQU5xL9CfW8KLxQqwHcetmZEDa2bKAfJqCRu76D",
+      "actionTitle": "Got \"CLAIM\" in your wallet without asking?",
+      "actionMessage": "Burned and closed. About 0.00077 SOL comes back to you."
+    },
+    {
+      "name": "Junk burned through /api/cleanup (simulated first), signed by the test wallet",
+      "signature": "3g7werNox9GbBG8gmhBRR57t6T1Z6snFFLaeySe4g7JH6Q7sxx2h8Ng2z8D84xsHbf2oNDnbi4RpTrFh2Kyk76tc",
+      "simulatedUnits": 408
+    },
+    {
+      "name": "Verified: both accounts closed, bought token untouched, inbox clean",
+      "walletSolBefore": 0.029982875,
+      "walletSolAfter": 0.0314947,
+      "netSolBack": 0.001511825,
+      "remaining": [
+        {
+          "name": null,
+          "verdict": "dead"
+        },
+        {
+          "name": null,
+          "verdict": "dead"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-03T06:11:19.874Z"
+}

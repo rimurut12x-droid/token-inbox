@@ -69,6 +69,7 @@ export async function scanWallet({ wallet, cluster, rpc, cg, chips = [], onProgr
       info: infos.get(h.mint) || null,
       origin: origins.get(h.account) || null,
       chips,
+      marketChecked: cluster === 'mainnet' && !!cg,
     });
     const o = origins.get(h.account);
     const m = markets.get(h.mint);
