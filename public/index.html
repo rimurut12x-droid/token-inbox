@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Token Inbox: tokens you never asked for, explained</title>
+  <meta name="description" content="Paste a Solana wallet. See every token that landed in it uninvited, who sent it, whether it is a scam lure, a fake copy or worth selling, and burn the junk to get your SOL back." />
+  <meta property="og:title" content="Token Inbox" />
+  <meta property="og:description" content="Tokens you never asked for, explained. Burn the junk, get your SOL back." />
+  <meta property="og:image" content="/og.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <span>Token Inbox</span>
+    </a>
+    <div class="top-right">
+      <div class="net" role="group" aria-label="Network">
+        <button data-cluster="mainnet" class="on">Mainnet</button>
+        <button data-cluster="devnet">Devnet</button>
+      </div>
+      <button id="connect" class="btn ghost">Connect wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Tokens you never asked for, <em>explained.</em></h1>
+      <p class="lede">Strangers drop tokens into Solana wallets every day. Some are ads for sites that drain wallets, some are fake copies of real coins, a few are worth money. Paste a wallet and get a plain answer for each one.</p>
+      <form id="scan-form" class="scan">
+        <input id="wallet" name="wallet" autocomplete="off" spellcheck="false" placeholder="Paste a Solana wallet address" aria-label="Solana wallet address" />
+        <button class="btn primary" type="submit">Open inbox</button>
+      </form>
+      <p class="hint">Read-only. Nothing is signed unless you connect your own wallet and press burn. <a href="#" id="load-sample">See an example wallet</a></p>
+    </section>
+
+    <section id="progress" class="progress" hidden>
+      <div class="bar"><i></i></div>
+      <p id="progress-text">Starting…</p>
+      <p class="small">A wallet with a few hundred tokens takes a minute or two: every token's first transaction is read from Solana.</p>
+    </section>
+
+    <section id="error" class="error" hidden></section>
+
+    <section id="result" hidden>
+      <div class="summary" id="summary"></div>
+      <nav class="tabs" id="tabs"></nav>
+      <ul class="inbox" id="list"></ul>
+      <p class="attr">Market, holder and honeypot data provided by <a href="https://www.coingecko.com?utm_source=token-inbox&utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a>. Sender and arrival from Solana RPC.</p>
+    </section>
+  </main>
+
+  <div class="dock" id="dock" hidden>
+    <div class="dock-text" id="dock-text"></div>
+    <button class="btn danger" id="clean">Burn selected</button>
+  </div>
+
+  <dialog id="modal">
+    <div id="modal-body"></div>
+    <form method="dialog"><button class="btn ghost">Close</button></form>
+  </dialog>
+
+  <footer class="foot">
+    <p>Token Inbox reads public Solana data and <a href="https://www.coingecko.com/en/api?utm_source=token-inbox&utm_medium=referral" target="_blank" rel="noopener">CoinGecko API</a> data. It never asks for a seed phrase. MIT licensed.</p>
+  </footer>
+
+  <script src="/vendor/web3.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

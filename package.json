@@ -1,0 +1,26 @@
+{
+  "name": "token-inbox",
+  "version": "0.1.0",
+  "description": "Tokens you never asked for, explained. A Solana wallet inbox powered by CoinGecko API data.",
+  "main": "server.mjs",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "scan": "node scripts/scan.mjs",
+    "e2e": "node scripts/devnet-e2e.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/spl-token-metadata": "^0.1.6",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
