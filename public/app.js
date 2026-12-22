@@ -77,7 +77,7 @@ async function scan(wallet) {
   if (!start.ok) return showError(sj.error || 'Could not start the scan.');
   $('#progress').hidden = false;
   for (;;) {
-    const r = await (await fetch(`/api/scan/${sj.id}`)).json();
+    const r = await (await fetch(`/api/scan/${encodeURIComponent(sj.id)}`)).json();
     if (r.status === 'done') {
       $('#progress').hidden = true;
       return render(r.report);
