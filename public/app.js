@@ -106,16 +106,16 @@ function render(report, isSample = false) {
   const preSol = pre.reduce((s, i) => s + i.reclaimSol, 0);
   $('#summary').innerHTML = `
     <p class="big">${t.unasked} token${t.unasked === 1 ? '' : 's'} arrived without you asking${bad ? `, and <b>${bad} ${bad === 1 ? 'is a trap' : 'are traps'}</b>` : ''}.</p>
-    <p class="sub">${pre.length ? `Burning the junk and closing ${pre.length} account${pre.length === 1 ? '' : 's'} gives back <strong>${fmtSol(preSol)}</strong> of rent.` : 'Nothing to clean up.'}
-    ${t.giftsUsd >= 1 ? ` Tokens sent to you that you could sell: about <strong>${fmtUsd(t.giftsUsd)}</strong>.` : ''}</p>
+    <p class="sub">${pre.length ? `Burning the junk and closing ${pre.length} account${pre.length === 1 ? '' : 's'} gives back <strong>${esc(fmtSol(preSol))}</strong> of rent.` : 'Nothing to clean up.'}
+    ${t.giftsUsd >= 1 ? ` Tokens sent to you that you could sell: about <strong>${esc(fmtUsd(t.giftsUsd))}</strong>.` : ''}</p>
     <div class="stats">
       <div class="stat"><b>${c.lure || 0}</b><span>scam lures</span></div>
       <div class="stat"><b>${c.fake || 0}</b><span>fake copies</span></div>
       <div class="stat"><b>${(c.junk || 0) + (c.dead || 0)}</b><span>worthless</span></div>
       <div class="stat"><b>${c.empty || 0}</b><span>empty accounts</span></div>
     </div>
-    <p class="meta">Wallet <code>${esc(report.wallet)}</code> on ${report.cluster}, ${t.accounts} token accounts.
-    ${isSample ? `Saved example from ${report.finishedAt.slice(0, 16).replace('T', ' ')} UTC. Paste it above to scan it live.` : `Scanned ${report.finishedAt.slice(0, 16).replace('T', ' ')} UTC.`}
+    <p class="meta">Wallet <code>${esc(report.wallet)}</code> on ${esc(report.cluster)}, ${t.accounts} token accounts.
+    ${isSample ? `Saved example from ${esc(report.finishedAt.slice(0, 16).replace('T', ' '))} UTC. Paste it above to scan it live.` : `Scanned ${esc(report.finishedAt.slice(0, 16).replace('T', ' '))} UTC.`}
     ${t.untraced ? ` The newest ${t.traced} holdings were traced; ${t.untraced} more were not.` : ''}</p>`;
   const groups = GROUPS.map((g) => ({ ...g, n: report.items.filter((i) => g.verdicts.includes(i.verdict)).length })).filter((g) => g.n);
   state.tab = (groups.find((g) => g.id === 'attention') || groups.find((g) => g.id === 'junk') || groups[0] || {}).id;
