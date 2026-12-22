@@ -44,7 +44,7 @@ document.querySelectorAll('.net button').forEach((b) =>
 // ---------- scanning ----------
 $('#scan-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  scan($('#wallet').value.trim());
+  scan($('#wallet').value.trim()).catch(err => console.error(err));
 });
 $('#load-sample').addEventListener('click', async (e) => {
   e.preventDefault();
