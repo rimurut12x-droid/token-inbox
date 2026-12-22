@@ -72,7 +72,7 @@ function startScan(wallet, cluster) {
   const id = randomUUID();
   const job = { id, key, status: 'running', progress: { step: 'Starting' }, at: Date.now() };
   jobs.set(id, job);
-  (async () => {
+  void (async () => {
     try {
       const chips = cluster === 'mainnet' ? await getChips(cg) : [];
       const report = await scanWallet({ wallet, cluster, rpc: rpcs[cluster], cg, chips, onProgress: (p) => (job.progress = p) });
