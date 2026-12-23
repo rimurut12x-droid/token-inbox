@@ -114,8 +114,8 @@ function render(report, isSample = false) {
       <div class="stat"><b>${(c.junk || 0) + (c.dead || 0)}</b><span>worthless</span></div>
       <div class="stat"><b>${c.empty || 0}</b><span>empty accounts</span></div>
     </div>
-    <p class="meta">Wallet <code>${esc(report.wallet)}</code> on ${report.cluster}, ${t.accounts} token accounts.
-    ${isSample ? `Saved example from ${report.finishedAt.slice(0, 16).replace('T', ' ')} UTC. Paste it above to scan it live.` : `Scanned ${report.finishedAt.slice(0, 16).replace('T', ' ')} UTC.`}
+    <p class="meta">Wallet <code>${esc(report.wallet)}</code> on ${esc(report.cluster)}, ${t.accounts} token accounts.
+    ${isSample ? `Saved example from ${esc(report.finishedAt.slice(0, 16).replace('T', ' '))} UTC. Paste it above to scan it live.` : `Scanned ${esc(report.finishedAt.slice(0, 16).replace('T', ' '))} UTC.`}
     ${t.untraced ? ` The newest ${t.traced} holdings were traced; ${t.untraced} more were not.` : ''}</p>`;
   const groups = GROUPS.map((g) => ({ ...g, n: report.items.filter((i) => g.verdicts.includes(i.verdict)).length })).filter((g) => g.n);
   state.tab = (groups.find((g) => g.id === 'attention') || groups.find((g) => g.id === 'junk') || groups[0] || {}).id;
