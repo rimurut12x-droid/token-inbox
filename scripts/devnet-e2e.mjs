@@ -124,6 +124,7 @@ const { server } = await import('../server.mjs');
 await new Promise((r) => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const api = async (path, body) => {
+  if (!path.startsWith('/') || path.includes('..')) throw new Error('Invalid path');
   const r = await fetch(base + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
   const j = await r.json();
   if (!r.ok) throw new Error(`${path}: ${JSON.stringify(j)}`);
