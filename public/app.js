@@ -246,7 +246,7 @@ $('#clean').addEventListener('click', async () => {
     }
   }
   draw(done ? `Cleaned up. ${done} transaction${done === 1 ? '' : 's'} confirmed.` : 'Nothing was sent');
-  if (done) scan(report.wallet);
+  if (done) void scan(report.wallet);
 });
 
 function shareBlink(mint) {
