@@ -70,7 +70,7 @@ h1, h2, h3, .brand, .summary .big { font-family: 'Plus Jakarta Sans', Inter, san
 .row { display: grid; grid-template-columns: 28px 44px 1fr auto; gap: 12px; align-items: start; padding: 14px 16px; border-top: 1px solid var(--line); }
 .row:first-child { border-top: 0; }
 .row input[type=checkbox] { margin-top: 12px; width: 18px; height: 18px; accent-color: var(--red); }
-.av { width: 44px; height: 44px; border-radius: 50%; background: var(--gray-bg); display: grid; place-items: center; font: 700 16px 'Plus Jakarta Sans'; color: var(--muted); overflow: hidden; }
+.av { width: 44px; height: 44px; border-radius: 50%; background: var(--gray-bg); display: grid; place-items: center; font: 700 16px 'Plus Jakarta Sans', sans-serif; color: var(--muted); overflow: hidden; }
 .av img { width: 100%; height: 100%; object-fit: cover; }
 .from { font-size: 13px; color: var(--muted); }
 .from code { font-size: 12px; }
