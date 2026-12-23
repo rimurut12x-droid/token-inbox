@@ -261,7 +261,7 @@ const qs = new URLSearchParams(location.search);
 if (qs.get('cluster')) setCluster(qs.get('cluster') === 'devnet' ? 'devnet' : 'mainnet');
 if (qs.get('wallet')) {
   $('#wallet').value = qs.get('wallet');
-  scan(qs.get('wallet'));
+  void scan(qs.get('wallet'));
 }
 // /?sample=1 opens the saved example; &open=N expands the first N rows (used for screenshots).
 if (qs.get('sample')) {
